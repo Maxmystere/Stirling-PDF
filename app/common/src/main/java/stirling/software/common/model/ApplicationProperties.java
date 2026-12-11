@@ -478,6 +478,7 @@ public class ApplicationProperties {
             private boolean mathAuditor = true;
             private boolean pdfComment = true;
             private boolean classify = true;
+            private boolean formFill = true;
         }
     }
 

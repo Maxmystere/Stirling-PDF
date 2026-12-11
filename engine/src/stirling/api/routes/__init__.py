@@ -5,6 +5,7 @@ from .docparse import router as docparse_router
 from .document_classifier import router as document_classifier_router
 from .documents import router as document_router
 from .execution import router as execution_router
+from .form_fill import router as form_fill_router
 from .ledger import router as ledger_router
 from .orchestrator import router as orchestrator_router
 from .pdf_comments import router as pdf_comments_router
@@ -19,6 +20,7 @@ __all__ = [
     "document_classifier_router",
     "document_router",
     "execution_router",
+    "form_fill_router",
     "ledger_router",
     "orchestrator_router",
     "pdf_comments_router",

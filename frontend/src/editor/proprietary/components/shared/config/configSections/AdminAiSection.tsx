@@ -104,6 +104,7 @@ export default function AdminAiSection() {
         "aiEngine.features.mathAuditor": s.features?.mathAuditor ?? false,
         "aiEngine.features.pdfComment": s.features?.pdfComment ?? false,
         "aiEngine.features.classify": s.features?.classify ?? false,
+        "aiEngine.features.formFill": s.features?.formFill ?? false,
 
         "aiEngine.models.provider": provider,
         "aiEngine.models.smartModel": s.models?.smartModel ?? "",

@@ -400,7 +400,8 @@ public class ConfigController {
                             Map.entry("createPdf", aiFeatures.isCreatePdf()),
                             Map.entry("mathAuditor", aiFeatures.isMathAuditor()),
                             Map.entry("pdfComment", aiFeatures.isPdfComment()),
-                            Map.entry("classify", aiFeatures.isClassify())));
+                            Map.entry("classify", aiFeatures.isClassify()),
+                            Map.entry("formFill", aiFeatures.isFormFill())));
 
             // Timestamp TSA settings — single source of truth for presets + admin URLs
             ApplicationProperties.Security.Timestamp tsConfig =

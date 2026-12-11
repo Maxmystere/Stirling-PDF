@@ -10,6 +10,7 @@ from pydantic_ai.models import Model
 from stirling.agents import (
     DocumentClassifierAgent,
     ExecutionPlanningAgent,
+    FormFillAgent,
     OrchestratorAgent,
     PdfEditAgent,
     PdfQuestionAgent,
@@ -36,6 +37,7 @@ class AppState:
     math_auditor_agent: MathAuditorAgent
     pdf_comment_agent: PdfCommentAgent
     document_classifier_agent: DocumentClassifierAgent
+    form_fill_agent: FormFillAgent
 
 
 def build_app_state(
@@ -66,6 +68,7 @@ def build_app_state(
         math_auditor_agent=MathAuditorAgent(runtime),
         pdf_comment_agent=PdfCommentAgent(runtime),
         document_classifier_agent=DocumentClassifierAgent(runtime),
+        form_fill_agent=FormFillAgent(runtime),
     )
 
 

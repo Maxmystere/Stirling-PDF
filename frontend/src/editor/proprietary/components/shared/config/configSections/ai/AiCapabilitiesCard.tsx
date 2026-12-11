@@ -146,6 +146,20 @@ export function AiCapabilitiesCard({
           pending={isFieldPending("features.classify")}
           disabled={!enabled}
         />
+        <FeatureSwitch
+          label={t(
+            "admin.settings.ai.general.features.formFill.label",
+            "Form fill",
+          )}
+          description={t(
+            "admin.settings.ai.general.features.formFill.description",
+            "Fill with AI in the Form Editor: proposes field values from typed instructions for the user to review before saving.",
+          )}
+          checked={settings.features?.formFill ?? false}
+          onChange={(checked) => setFeatures({ formFill: checked })}
+          pending={isFieldPending("features.formFill")}
+          disabled={!enabled}
+        />
       </Stack>
     </Paper>
   );

@@ -810,6 +810,10 @@ label = "Create PDF from prompt"
 description = "Ask questions and get answers grounded in an uploaded document."
 label = "Document questions"
 
+[admin.settings.ai.general.features.formFill]
+description = "Fill with AI in the Form Editor: proposes field values from typed instructions for the user to review before saving."
+label = "Form fill"
+
 [admin.settings.ai.general.features.mathAuditor]
 description = "Review documents for mathematical and numerical errors."
 label = "Math auditor"
@@ -5600,6 +5604,35 @@ skippedEdits_one = "1 change could not be applied:"
 skippedEdits_other = "{{count}} changes could not be applied:"
 skippedEditsTruncated = "{{count}} more not listed."
 unsavedChanges = "Unsaved changes"
+
+[formFill.ai]
+button = "Fill with AI"
+error = "Fill with AI failed. Try again."
+filled_one = "Filled 1 field"
+filled_other = "Filled {{count}} fields"
+instructionsLabel = "Your details or instructions"
+instructionsPlaceholder = "Name Jane Doe, born 02/04/1990, tick Yes for question 3"
+modelOutputUnreadable = "The AI's answer could not be read. Try again, or shorten your instructions."
+noFillableFields = "This form has no fields that can be filled."
+nothingFilled = "The AI did not fill any field. Check your instructions and try again."
+rejected_one = "1 value was not applied"
+rejected_other = "{{count}} values were not applied"
+reviewHint = "Check the values below, then click Save. Nothing is written to the PDF until you save."
+skipped_one = "1 field not changed by the AI"
+skipped_other = "{{count}} fields not changed by the AI"
+timedOut = "The AI took too long to answer. Try again with fewer details."
+title = "Fill with AI"
+tooManyFields = "This form has more than {{max}} fields, which is too many for Fill with AI."
+unavailable = "Fill with AI is turned off, or the AI engine cannot be reached."
+unusedDetails = "Details the AI could not place"
+
+[formFill.ai.reason]
+duplicate = "already filled"
+multipleValues = "only one choice allowed"
+notACheckboxState = "not a valid checkbox state"
+notAnOption = "not one of the choices"
+tooLong = "too long for the field"
+unknownField = "no such field"
 
 [formFill.create]
 empty = "No fields drawn yet."

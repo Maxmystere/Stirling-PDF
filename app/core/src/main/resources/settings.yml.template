@@ -429,6 +429,7 @@ aiEngine:
     mathAuditor: true # Numerical/formula contradiction auditing
     pdfComment: true # AI-authored PDF comments/annotations
     classify: true # Automatic document classification/labelling
+    formFill: true # Fill with AI in the Form Editor: proposes field values from typed instructions
 
 # DocParse: document understanding for ingestion pipelines (chunking + knowledge-base
 # indexing).

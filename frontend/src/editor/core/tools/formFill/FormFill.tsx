@@ -53,6 +53,7 @@ import {
 import type { FormMode } from "@editor/tools/formFill/types";
 import { FormFieldCreatePanel } from "@editor/tools/formFill/FormFieldCreatePanel";
 import { FormFieldModifyPanel } from "@editor/tools/formFill/FormFieldModifyPanel";
+import { FormFillAiAssist } from "@editor/tools/formFill/FormFillAiAssist";
 import { assertFilesNotBlocked } from "@editor/services/policyFileGuard";
 import { dispatchFormApply } from "@editor/tools/formFill/formFillEvents";
 import { useFormAutoMode } from "@editor/tools/formFill/useFormAutoMode";
@@ -669,6 +670,11 @@ const FormFill = (_props: BaseToolProps) => {
                   styles={{
                     label: { fontSize: "0.75rem", cursor: "pointer" },
                   }}
+                />
+
+                <FormFillAiAssist
+                  file={currentFile}
+                  onShowField={handleFieldClick}
                 />
 
                 {/* Action buttons */}

@@ -43,6 +43,18 @@ class AiFeatureGateTest {
     }
 
     @Test
+    void formFillFollowsItsOwnSwitch() {
+        assertDoesNotThrow(() -> gate.requireFormFill());
+
+        props.getAiEngine().getFeatures().setFormFill(false);
+
+        ResponseStatusException ex =
+                assertThrows(ResponseStatusException.class, () -> gate.requireFormFill());
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE, ex.getStatusCode());
+        assertDoesNotThrow(() -> gate.requireClassify());
+    }
+
+    @Test
     void throws503WhenEngineDisabledEvenIfFeatureOn() {
         props.getAiEngine().setEnabled(false); // feature flag still true
 

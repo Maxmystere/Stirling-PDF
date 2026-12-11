@@ -40,6 +40,7 @@ export interface AiEngineFeatures {
   mathAuditor?: boolean;
   pdfComment?: boolean;
   classify?: boolean;
+  formFill?: boolean;
 }
 
 /** Where the reasoning runs; mirrors ApplicationProperties.AiEngine.AiEngineMode. */

@@ -7,6 +7,7 @@ from fastapi import Depends, HTTPException, Request, status
 from stirling.agents import (
     DocumentClassifierAgent,
     ExecutionPlanningAgent,
+    FormFillAgent,
     OrchestratorAgent,
     PdfEditAgent,
     PdfQuestionAgent,
@@ -58,6 +59,10 @@ def get_pdf_comment_agent(request: Request) -> PdfCommentAgent:
 
 def get_document_classifier_agent(request: Request) -> DocumentClassifierAgent:
     return request.app.state.document_classifier_agent
+
+
+def get_form_fill_agent(request: Request) -> FormFillAgent:
+    return request.app.state.form_fill_agent
 
 
 def require_user_id() -> UserId:

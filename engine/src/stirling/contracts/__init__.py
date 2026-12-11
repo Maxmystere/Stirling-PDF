@@ -66,6 +66,18 @@ from .execution import (
     NextExecutionAction,
     ToolCallExecutionAction,
 )
+from .form_fill import (
+    CheckboxFormField,
+    ChoiceFormField,
+    FieldOption,
+    FillableFormField,
+    FilledFieldValue,
+    FormFillRequest,
+    FormFillResponse,
+    RejectedFieldValue,
+    RejectionReason,
+    TextFormField,
+)
 from .health import HealthResponse
 from .ledger import (
     Discrepancy,
@@ -177,6 +189,16 @@ __all__ = [
     "format_conversation_history",
     "format_file_names",
     "GenerateFileResponse",
+    "CheckboxFormField",
+    "ChoiceFormField",
+    "FieldOption",
+    "FilledFieldValue",
+    "FillableFormField",
+    "FormFillRequest",
+    "FormFillResponse",
+    "RejectedFieldValue",
+    "RejectionReason",
+    "TextFormField",
     "HealthResponse",
     "IngestDocumentRequest",
     "IngestDocumentResponse",

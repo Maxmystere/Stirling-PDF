@@ -93,6 +93,7 @@ export interface AppConfig {
     mathAuditor?: boolean;
     pdfComment?: boolean;
     classify?: boolean;
+    formFill?: boolean;
   };
 }
 

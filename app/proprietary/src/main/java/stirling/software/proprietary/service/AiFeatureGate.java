@@ -53,4 +53,8 @@ public class AiFeatureGate {
     public void requireClassify() {
         require(features().isClassify(), "classify");
     }
+
+    public void requireFormFill() {
+        require(features().isFormFill(), "formFill");
+    }
 }
