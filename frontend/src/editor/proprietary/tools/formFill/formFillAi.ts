@@ -7,7 +7,7 @@
 import apiClient from "@editor/services/apiClient";
 import type { FormField } from "@editor/tools/formFill/types";
 
-export const MAX_AI_FIELDS = 500;
+export const MAX_AI_FIELDS = 1000;
 const MAX_TEXT = 500;
 const MAX_VALUE = 2000;
 

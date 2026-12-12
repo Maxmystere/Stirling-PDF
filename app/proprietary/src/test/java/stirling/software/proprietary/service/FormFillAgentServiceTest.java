@@ -101,7 +101,8 @@ class FormFillAgentServiceTest {
         byte[] pdf = formPdf();
         when(pdfDocumentFactory.load(any(MultipartFile.class), eq(true)))
                 .thenAnswer(inv -> Loader.loadPDF(pdf));
-        when(aiEngineClient.post(eq(FormFillAgentService.FILL_PATH), any(String.class), isNull()))
+        when(aiEngineClient.postLongRunning(
+                        eq(FormFillAgentService.FILL_PATH), any(String.class), isNull()))
                 .thenReturn("{\"filled\":[]}");
 
         String response =
@@ -117,7 +118,8 @@ class FormFillAgentServiceTest {
 
         assertEquals("{\"filled\":[]}", response);
         ArgumentCaptor<String> body = ArgumentCaptor.forClass(String.class);
-        verify(aiEngineClient).post(eq(FormFillAgentService.FILL_PATH), body.capture(), isNull());
+        verify(aiEngineClient)
+                .postLongRunning(eq(FormFillAgentService.FILL_PATH), body.capture(), isNull());
         JsonNode fields = objectMapper.readTree(body.getValue()).get("fields");
         assertTrue(fields.get(0).get("nearbyText").asString().contains("Full name:"));
         assertEquals("kept as sent", fields.get(1).get("nearbyText").asString());

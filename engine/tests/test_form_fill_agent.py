@@ -246,7 +246,7 @@ def _runtime_answering(app_settings: AppSettings, text: str) -> AppRuntime:
     def respond(_messages: list[ModelMessage], _info: AgentInfo) -> ModelResponse:
         return ModelResponse(parts=[TextPart(text)])
 
-    return build_runtime(app_settings, fast_model=FunctionModel(respond))
+    return build_runtime(app_settings, smart_model=FunctionModel(respond))
 
 
 @pytest.mark.anyio

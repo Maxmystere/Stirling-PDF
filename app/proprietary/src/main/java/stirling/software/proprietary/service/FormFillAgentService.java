@@ -109,7 +109,7 @@ public class FormFillAgentService {
             log.info("[form-fill] fields={} withNearbyText={}", fields.size(), nearby.size());
         }
 
-        return aiEngineClient.post(
+        return aiEngineClient.postLongRunning(
                 FILL_PATH, objectMapper.writeValueAsString(request), currentUserId());
     }
 

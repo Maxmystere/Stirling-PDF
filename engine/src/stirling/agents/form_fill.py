@@ -228,7 +228,7 @@ def build_prompt(request: FormFillRequest) -> str:
 class FormFillAgent:
     """Proposes values for a form's fields from the user's instructions.
 
-    One fast-model pass, then ``validate_assignments``. Nothing is written to a PDF:
+    One smart-model pass, then ``validate_assignments``. Nothing is written to a PDF:
     the caller applies the result to a draft the user reviews and saves. Raises
     ``pydantic_ai.exceptions.UnexpectedModelBehavior`` when the model's output stays
     unparseable after the provider's output retries.
@@ -237,11 +237,11 @@ class FormFillAgent:
     def __init__(self, runtime: AppRuntime) -> None:
         provider = runtime.settings.chat_provider
         self._agent = Agent(
-            model=runtime.fast_model,
+            model=runtime.smart_model,
             output_type=structured_output([_FormFillOutput], chat_provider=provider),
             retries=output_retries(provider),
             system_prompt=_SYSTEM_PROMPT,
-            model_settings=runtime.fast_model_settings,
+            model_settings=runtime.smart_model_settings,
         )
 
     async def fill(self, request: FormFillRequest) -> FormFillResponse:

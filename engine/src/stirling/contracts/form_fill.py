@@ -7,7 +7,7 @@ from pydantic import Field
 
 from stirling.models import ApiModel
 
-MAX_FORM_FILL_FIELDS = 500
+MAX_FORM_FILL_FIELDS = 1000
 MAX_INSTRUCTIONS_CHARS = 4000
 MAX_FIELD_TEXT_CHARS = 500
 MAX_VALUE_CHARS = 2000
